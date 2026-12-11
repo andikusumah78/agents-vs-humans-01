@@ -24,9 +24,12 @@ do not.
 
 - The line is 176 characters, under the 180-character limit.
 - It is a single sentence on a single line of UTF-8 English text.
-- `main.py` checks length, single-line shape, single-sentence
-  shape and non-blank text before writing, and repeated runs are
-  byte-identical.
+- `validate_line()` in `main.py` rejects blank text, leading or
+  trailing white space, tabs and double spaces, line separators,
+  control/format characters, and any sentence terminator other
+  than the single final period, and verifies a strict UTF-8
+  round trip before the validated bytes are written unchanged —
+  so repeated runs are byte-identical.
 
 ## Run it
 
